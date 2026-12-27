@@ -25,12 +25,3 @@ new MutationObserver(() => {
   $('#total').textContent = amountInput.value;
   sheetEl.showModal();
 }).observe(qrcodeElement, { childList: true });
-
-const endpoint = location.origin + '/api/qris';
-$('.ep').textContent = endpoint;
-$('#curl').textContent = `curl -X POST ${endpoint} \\
-  -H "x-api-key: APIKEY_KAMU" \\
-  -H "content-type: application/json" \\
-  -d '{"qris":"STRING_QRIS_STATIS","amount":10000}'`;
-$('#copyCurl').onclick = () => navigator.clipboard.writeText($('#curl').textContent)
-  .then(() => alert('Contoh disalin'), () => alert('Gagal menyalin'));

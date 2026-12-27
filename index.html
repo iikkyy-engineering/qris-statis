@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>QRIS Dinamis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.3.1/dist/jsQR.min.js"></script>
 </head>
 <body>
-<div class="orbs"><i></i><i></i><i></i></div>
 <main>
   <header>
     <h1>QRIS Dinamis</h1>
-    <label for="qrisImageInput" class="glass round" aria-label="Unggah gambar QRIS statis" title="Unggah QRIS">＋</label>
+    <label for="qrisImageInput" class="round" aria-label="Unggah gambar QRIS statis" title="Unggah QRIS">＋</label>
   </header>
   <input type="file" id="qrisImageInput" accept="image/*" hidden>
   <canvas id="qrisCanvas" hidden></canvas>
@@ -29,14 +29,14 @@
       <input type="text" id="amountInput" inputmode="numeric" placeholder="Rp 0" autocomplete="off" required>
       <input type="hidden" id="realAmountInput">
       <div class="quick">
-        <button type="button" class="glass" data-v="10000">10rb</button>
-        <button type="button" class="glass" data-v="25000">25rb</button>
-        <button type="button" class="glass" data-v="50000">50rb</button>
-        <button type="button" class="glass" data-v="100000">100rb</button>
+        <button type="button" data-v="10000">10rb</button>
+        <button type="button" data-v="25000">25rb</button>
+        <button type="button" data-v="50000">50rb</button>
+        <button type="button" data-v="100000">100rb</button>
       </div>
     </div>
 
-    <section class="glass group">
+    <section class="group">
       <div class="row"><span>Biaya admin</span><input type="checkbox" role="switch" id="feeSwitch" aria-label="Biaya admin"></div>
       <select id="serviceFee" hidden><option value="n">Tidak</option><option value="y">Ya</option></select>
       <div id="serviceFeeOptions" style="display:none">
@@ -52,26 +52,19 @@
     <button type="submit" class="go">Buat QRIS</button>
   </form>
 
-  <details class="glass group">
-    <summary>API &amp; endpoint</summary>
-    <p>Kirim <code>POST</code> ke <code class="ep"></code> dengan header <code>x-api-key</code>.</p>
-    <pre id="curl"></pre>
-    <button type="button" class="go" id="copyCurl">Salin contoh</button>
-  </details>
-
-  <details class="glass group">
+  <details class="group">
     <summary>Tentang aplikasi</summary>
     <p>Mengubah QRIS statis menjadi dinamis. Gambar diproses di browser kamu, atur nominal dan biaya admin, lalu buat QR baru.</p>
   </details>
 </main>
 
 <dialog id="sheet">
-  <div class="grab"></div>
+  <div class="sfx" aria-hidden="true">ドン!</div>
   <h2 id="total"></h2>
   <div id="qrcode"></div>
   <button type="button" class="go" onclick="sheet.close()">Selesai</button>
 </dialog>
-<div id="toast" class="glass" role="status"></div>
+<div id="toast" role="status"></div>
 
 <script src="script.js"></script>
 <script src="ui.js"></script>
