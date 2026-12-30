@@ -25,3 +25,15 @@ new MutationObserver(() => {
   $('#total').textContent = amountInput.value;
   sheetEl.showModal();
 }).observe(qrcodeElement, { childList: true });
+
+// Opening: hilang otomatis setelah 2,4 detik, atau langsung saat diketuk
+const opening = $('#opening');
+const closeOpening = () => {
+  opening.classList.add('done');
+  setTimeout(() => opening.remove(), 500);
+};
+opening.onclick = closeOpening;
+opening.onkeydown = (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeOpening(); }
+};
+setTimeout(closeOpening, 2800);
