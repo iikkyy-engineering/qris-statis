@@ -56,3 +56,5 @@ dialog::backdrop{background:radial-gradient(#000 35%,transparent 37%) 0 0/6px 6p
 .op-sfx{position:absolute;top:-38px;right:-22px;font:400 2.6rem/1 Bangers,Impact,sans-serif;color:var(--red);-webkit-text-stroke:2px var(--ink);rotate:12deg}
 @keyframes op-in{from{opacity:0;scale:2.2}}
 @keyframes op-spin{to{rotate:360deg}}
+
+.ss-note{margin:0 0 16px;padding:8px 12px;border:3px dashed var(--red);color:var(--red)}

@@ -36,4 +36,27 @@ opening.onclick = closeOpening;
 opening.onkeydown = (e) => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeOpening(); }
 };
-setTimeout(closeOpening, 2800);
+setTimeout(closeOpening, 2400);
+
+// Download QR sebagai PNG, lengkap dengan nominal dan bingkai putih
+$('#downloadQris').onclick = () => {
+  const qr = qrcodeElement.querySelector('canvas');
+  if (!qr) return;
+  const out = document.createElement('canvas');
+  out.width = qr.width + 64;
+  out.height = qr.height + 128;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(qr, 32, 32);
+  ctx.fillStyle = '#111';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText($('#total').textContent, out.width / 2, qr.height + 88, qr.width);
+  const link = document.createElement('a');
+  link.href = out.toDataURL('image/png');
+  link.download = 'qris-' + realAmountInput.value + '.png';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+};
